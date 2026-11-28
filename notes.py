@@ -2107,3 +2107,89 @@ class MagicBook:
 my_book = MagicBook("Python Programming", "John Smith", 350)
 print(my_book)       # Calls __str__ automatically -> Python Programming by John Smith
 print(len(my_book))  # Calls __len__ automatically -> 350
+
+# ====================================
+# 📅 DAY 50 - 28 November 2026
+# ====================================
+
+# --- 95. OPERATOR OVERLOADING ---
+# Operator overloading lets your custom classes work with Python's built-in
+# operators (`+`, `-`, `*`, `==`) by defining special dunder methods.
+# Common operator overloading magic methods:
+#   - `__add__(self, other)`  -> `+` operator (e.g., `v1 + v2`)
+#   - `__sub__(self, other)`  -> `-` operator (e.g., `v1 - v2`)
+#   - `__mul__(self, scalar)` -> `*` operator (e.g., `v1 * 3`)
+#   - `__eq__(self, other)`   -> `==` operator (e.g., `v1 == v2`)
+#   - `__str__(self)`         -> readable string representation
+
+class Vector:
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+
+    def __add__(self, other):
+        return Vector(self.x + other.x, self.y + other.y)
+
+    def __mul__(self, scalar):
+        return Vector(self.x * scalar, self.y * scalar)
+
+    def __eq__(self, other):
+        return self.x == other.x and self.y == other.y
+
+    def __str__(self):
+        return f"Vector({self.x}, {self.y})"
+
+v1 = Vector(2, 3)
+v2 = Vector(5, 7)
+result = v1 + v2        # Calls v1.__add__(v2) -> Vector(7, 10)
+scaled = v1 * 3         # Calls v1.__mul__(3)  -> Vector(6, 9)
+print(v1 == v2)         # Calls v1.__eq__(v2)  -> False
+
+# --- 96. CONTAINER MAGIC METHODS (`CustomList`) ---
+# Container magic methods allow custom classes to behave like built-in
+# containers (lists, dictionaries, etc.)—supporting `len()`, indexing (`[]`),
+# loops (`for`), and membership checks (`in`).
+# Key container magic methods:
+#   - `__len__(self)`               -> enables `len(obj)`
+#   - `__getitem__(self, index)`    -> enables retrieval via `obj[index]`
+#   - `__setitem__(self, index, val)` -> enables assignment via `obj[index] = val`
+#   - `__iter__(self)`              -> enables iteration via `for item in obj:`
+#   - `__contains__(self, item)`    -> enables membership check via `item in obj`
+# Common helper methods often added alongside them:
+#   - `append(self, item)`, `pop(self, index=-1)`, `clear(self)`
+
+class CustomList:
+    def __init__(self, items=None):
+        self.items = list(items) if items is not None else []
+
+    def __len__(self):
+        return len(self.items)
+
+    def __getitem__(self, index):
+        return self.items[index]
+
+    def __setitem__(self, index, value):
+        self.items[index] = value
+
+    def __iter__(self):
+        return iter(self.items)
+
+    def __contains__(self, item):
+        return item in self.items
+
+    def append(self, item):
+        self.items.append(item)
+
+    def pop(self, index=-1):
+        return self.items.pop(index)
+
+    def clear(self):
+        self.items.clear()
+
+my_list = CustomList([1, 2, 3, 4])
+print(len(my_list))     # 4  -> calls __len__
+print(my_list[2])       # 3  -> calls __getitem__
+my_list[1] = 10         #    -> calls __setitem__
+print(3 in my_list)     # True -> calls __contains__
+for item in my_list:    #    -> calls __iter__
+    print(item)
