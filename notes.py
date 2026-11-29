@@ -2194,3 +2194,85 @@ my_list[1] = 10         #    -> calls __setitem__
 print(3 in my_list)     # True -> calls __contains__
 for item in my_list:    #    -> calls __iter__
     print(item)
+
+# ====================================
+# 📅 DAY 51 - 29 November 2026
+# ====================================
+
+# --- 97. INHERITANCE VS. COMPOSITION ---
+# Object-oriented programming offers two main ways to reuse code:
+#   - Inheritance ("is-a" relationship): A child class inherits attributes
+#     and methods from a parent class. Creates tighter coupling between parent
+#     and child, changes to the parent affect all children, and works best
+#     for true hierarchical relationships.
+#   - Composition ("has-a" relationship): A class holds an instance of another
+#     class as an attribute and delegates work to it. Creates looser coupling,
+#     allows behavior to change at runtime, and is easier to test and modify
+#     (often favored for flexibility in most cases).
+
+# Inheritance example ("is-a"):
+class Animal:
+    def __init__(self, name):
+        self.name = name
+
+    def eat(self):
+        return f"{self.name} is eating"
+
+class Dog(Animal):  # Dog "is an" Animal
+    def bark(self):
+        return "Woof!"
+
+dog = Dog("Buddy")
+print(dog.eat())   # Inherited method
+print(dog.bark())  # Own method
+
+# Composition example ("has-a"):
+class Engine:
+    def start(self):
+        return "Engine started"
+
+class Car:  # Car "has an" Engine
+    def __init__(self):
+        self.engine = Engine()  # Composition
+
+    def start(self):
+        return self.engine.start()
+
+car = Car()
+print(car.start())  # Uses composed engine
+
+# --- 98. MIXINS ---
+# Mixins are a special kind of multiple inheritance used to "mix in"
+# additional functionality to classes without being standalone/complete
+# classes themselves.
+# Key characteristics of mixins:
+#   - Not meant to be instantiated on their own
+#   - Provide specific, reusable functionality
+#   - Don't usually have `__init__` methods
+#   - Names often end with "Mixin" or "able"
+#   - Can be combined with multiple inheritance
+
+import json
+
+class JSONSerializableMixin:
+    def to_json(self):
+        return json.dumps(self.__dict__)
+
+class PrintableMixin:
+    def pretty_print(self):
+        for key, value in self.__dict__.items():
+            print(f"{key}: {value}")
+
+class ComparableMixin:
+    def __eq__(self, other):
+        return self.__dict__ == other.__dict__
+
+class User(JSONSerializableMixin):
+    def __init__(self, name, email):
+        self.name = name
+        self.email = email
+
+class Product(JSONSerializableMixin, PrintableMixin, ComparableMixin):
+    def __init__(self, name, price):
+        self.name = name
+        self.price = price
