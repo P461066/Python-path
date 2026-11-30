@@ -2276,3 +2276,54 @@ class Product(JSONSerializableMixin, PrintableMixin, ComparableMixin):
     def __init__(self, name, price):
         self.name = name
         self.price = price
+
+# ====================================
+# 📅 DAY 52 - 30 November 2026
+# ====================================
+
+# --- 99. INSTANCE, STATIC & CLASS METHODS ---
+# Classes can have three types of methods, each differing in what they
+# receive automatically and what data they are meant to work with:
+#   - Instance methods (default): Receive `self` (the instance). Used to read
+#     or modify data specific to an individual object.
+#   - Static methods (`@staticmethod`): Receive neither `self` nor `cls`.
+#     Act like regular helper/utility functions grouped inside a class
+#     because they logically belong to its namespace.
+#   - Class methods (`@classmethod`): Receive `cls` (the class itself).
+#     Used to access or update class-level attributes and build alternative
+#     constructors (factory methods).
+#
+# Both `@classmethod` and `@staticmethod` can be called on the class itself
+# (`ClassName.method()`) or on an instance (`obj.method()`).
+
+class MathHelper:
+    @staticmethod
+    def add(a, b):
+        return a + b
+
+result = MathHelper.add(5, 3)  # 8 -> called directly on the class
+
+# --- 100. CLASS METHODS & ALTERNATIVE CONSTRUCTORS ---
+# Using `cls(...)` inside a `@classmethod` creates and returns a new instance
+# of `cls` without hardcoding the class name. If a subclass inherits the
+# method, `cls` points to that subclass automatically.
+
+class Person:
+    count = 0
+
+    def __init__(self, name):
+        self.name = name
+        Person.count += 1
+
+    @classmethod
+    def get_count(cls):
+        return cls.count
+
+    @classmethod
+    def create_anonymous(cls):
+        return cls("Anonymous")
+
+print(Person.get_count())           # 0
+anonymous = Person.create_anonymous()
+print(anonymous.name)               # "Anonymous"
+print(Person.get_count())           # 1
