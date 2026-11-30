@@ -51,7 +51,7 @@
 # DAY 49 - Magic / Dunder Methods (`__init__`, `__str__`, `__len__`)
 # DAY 50 - Operator Overloading & Container Magic Methods (`CustomList`)
 # DAY 51 - Inheritance vs. Composition & Mixins
-
+# DAY 52 - Method Types (`instance`, `@staticmethod`, `@classmethod`) & Factory Methods# DAY 52 - Method Types (`instance`, `@staticmethod`, `@classmethod`) & Factory Methods
 
 # ====================================
 # 📅 DAY 1 - 08 September 2026
