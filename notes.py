@@ -2328,3 +2328,53 @@ print(Person.get_count())           # 0
 anonymous = Person.create_anonymous()
 print(anonymous.name)               # "Anonymous"
 print(Person.get_count())           # 1
+
+# ====================================
+# 📅 DAY 53 - 01 December 2026
+# ====================================
+
+# --- 101. CONTEXT MANAGERS (`with`, `__enter__`, `__exit__`) ---
+# Context managers allocate and release resources when needed so cleanup runs
+# automatically—even if an error occurs inside the block.
+# Using `with` ensures resources (like files) close cleanly without manual `.close()` calls.
+
+with open("example.txt", "w") as file:
+    file.write("Hello, world!")
+# File is automatically closed here
+
+# --- 102. CUSTOM CONTEXT MANAGERS (`__enter__` & `__exit__`) ---
+# Build a custom context manager by defining `__enter__` and `__exit__`:
+# - `__enter__(self)`: Runs when entering `with`; sets up resources and returns
+#   the object/resource bound to `as ...` (often `self`).
+# - `__exit__(self, exc_type, exc_val, exc_tb)`: Runs on exit for cleanup.
+#   - `exc_type`: Exception type, or `None` if no error occurred
+#   - `exc_val`: Exception instance/value, or `None`
+#   - `exc_tb`: Traceback object, or `None`
+#   - Returning `False` lets exceptions propagate; returning truthy suppresses them.
+
+class MyContext:
+    def __enter__(self):
+        print("Entering the context")
+        return self
+
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        print("Exiting the context")
+        return False  # Don't suppress exceptions
+
+with MyContext() as ctx:
+    print("Inside the context")
+
+# --- 103. HANDLING EXCEPTIONS IN CONTEXT MANAGERS ---
+# Inspect `exc_type` and `exc_val` inside `__exit__` to log or handle errors
+# while still performing cleanup.
+
+class SafeContext:
+    def __enter__(self):
+        print("Setting up resources")
+        return self
+
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        print("Cleaning up resources")
+        if exc_type:
+            print(f"An exception occurred: {exc_val}")
+        return False  # Don't suppress the exception
