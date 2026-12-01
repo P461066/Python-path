@@ -52,6 +52,7 @@
 # DAY 50 - Operator Overloading & Container Magic Methods (`CustomList`)
 # DAY 51 - Inheritance vs. Composition & Mixins
 # DAY 52 - Method Types (`instance`, `@staticmethod`, `@classmethod`) & Factory Methods# DAY 52 - Method Types (`instance`, `@staticmethod`, `@classmethod`) & Factory Methods
+# DAY 53 - Context Managers (`with`, `__enter__` & `__exit__`)
 
 # ====================================
 # 📅 DAY 1 - 08 September 2026
