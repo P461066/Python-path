@@ -2379,3 +2379,74 @@ class SafeContext:
         if exc_type:
             print(f"An exception occurred: {exc_val}")
         return False  # Don't suppress the exception
+
+# ====================================
+# 📅 DAY 54 - 02 December 2026
+# ====================================
+
+# --- 104. `*args` (VARIABLE POSITIONAL ARGUMENTS) ---
+# `*args` collects any extra positional arguments passed to a function or method into a tuple.
+# The name `args` is a convention; the single `*` does the unpacking/packing.
+
+class Calculator:
+    def add_numbers(self, *args):
+        return sum(args)
+
+calc = Calculator()
+print(calc.add_numbers(1, 2, 3))                # 6
+print(calc.add_numbers(10, 20, 30, 40, 50))    # 150
+
+# Using *args in __init__:
+class Team:
+    def __init__(self, team_name, *players):
+        self.team_name = team_name
+        self.players = list(players)
+
+team = Team("Warriors", "Alice", "Bob", "Charlie")
+print(team.players)  # ['Alice', 'Bob', 'Charlie']
+
+# Unpacking a list/iterable into positional arguments with *:
+numbers = [1, 2, 3, 4, 5]
+print(calc.add_numbers(*numbers))  # 15
+
+# --- 105. `**kwargs` (VARIABLE KEYWORD ARGUMENTS) ---
+# `**kwargs` collects any extra keyword arguments (key=value) into a dictionary.
+
+class Person:
+    def __init__(self, name, **kwargs):
+        self.name = name
+        self.details = kwargs
+
+    def show_info(self):
+        print(f"Name: {self.name}")
+        for key, value in self.details.items():
+            print(f"{key}: {value}")
+
+person = Person("Alice", age=25, city="New York", job="Engineer")
+person.show_info()
+
+# Unpacking a dictionary into keyword arguments with **:
+def make_profile(name, age=18, city="Unknown"):
+    return f"{name}, {age}, {city}"
+
+profile_data = {"age": 25, "city": "Johannesburg"}
+print(make_profile("Alice", **profile_data))  # Alice, 25, Johannesburg
+
+# --- 106. COMBINING PARAMETERS, `*args` & `**kwargs` ---
+# Order in a function/method signature must be:
+# regular parameters -> *args -> **kwargs
+
+class Logger:
+    def log(self, level, *messages, **options):
+        timestamp = options.get("timestamp", False)
+        color = options.get("color", "default")
+
+        if timestamp:
+            print("[2026-12-02 22:23:29]", end=" ")
+        print(f"[{level}]", end=" ")
+        for message in messages:
+            print(message, end=" ")
+        print(f"(color={color})")
+
+logger = Logger()
+logger.log("INFO", "User", "logged", "in", timestamp=True, color="green")
