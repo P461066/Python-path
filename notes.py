@@ -54,6 +54,7 @@
 # DAY 52 - Method Types (`instance`, `@staticmethod`, `@classmethod`) & Factory Methods# DAY 52 - Method Types (`instance`, `@staticmethod`, `@classmethod`) & Factory Methods
 # DAY 53 - Context Managers (`with`, `__enter__` & `__exit__`)
 # DAY 54 - `*args`, `**kwargs` & Unpacking
+# DAY 55 - Design Patterns, Singleton (`__new__`) & Factory Pattern
 
 # ====================================
 # 📅 DAY 1 - 08 September 2026
