@@ -2451,3 +2451,85 @@ class Logger:
 
 logger = Logger()
 logger.log("INFO", "User", "logged", "in", timestamp=True, color="green")
+
+# ====================================
+# 📅 DAY 55 - 03 December 2026
+# ====================================
+
+# --- 107. DESIGN PATTERNS OVERVIEW & CATEGORIES ---
+# Design patterns are reusable solutions to common software design problems.
+# Benefits:
+#   - Reusability: Apply proven solutions to similar problems
+#   - Communication: Shared vocabulary among developers
+#   - Best Practices: Time-tested solutions
+#   - Maintainability: Well-structured, organized code
+#
+# Main categories:
+#   - Creational: How objects are created (e.g., Singleton, Factory)
+#   - Structural: How objects are composed (e.g., Adapter, Decorator)
+#   - Behavioral: How objects interact (e.g., Observer, Strategy, Command)
+
+# --- 108. SINGLETON PATTERN (`__new__`) ---
+# Ensures a class has only one instance and provides a global point of access.
+# `__new__` controls object creation before `__init__` runs on a new instance.
+
+class Singleton:
+    _instance = None
+
+    def __new__(cls):
+        if cls._instance is None:
+            cls._instance = super().__new__(cls)
+        return cls._instance
+
+singleton1 = Singleton()
+singleton2 = Singleton()
+print(singleton1 is singleton2)  # True - same object instance
+
+class DatabaseConnection:
+    _instance = None
+
+    def __new__(cls):
+        if cls._instance is None:
+            cls._instance = super().__new__(cls)
+            cls._instance.connection = "Connected to database"
+        return cls._instance
+
+    def query(self, sql):
+        return f"Executing: {sql}"
+
+class Config:
+    _instance = None
+
+    def __new__(cls):
+        if cls._instance is None:
+            cls._instance = super().__new__(cls)
+            cls._instance.settings = {}
+        return cls._instance
+
+    def set_setting(self, key, value):
+        self.settings[key] = value
+
+    def get_setting(self, key):
+        return self.settings.get(key)
+
+# --- 109. FACTORY PATTERN ---
+# Creates objects without exposing the exact class instantiation logic to callers.
+# Using `*args` lets a factory pass different constructor arguments per type.
+
+class VehicleFactory:
+    def create_vehicle(self, vehicle_type, brand):
+        if vehicle_type == "car":
+            return Car(brand)
+        elif vehicle_type == "bike":
+            return Bike(brand)
+        else:
+            raise ValueError(f"Unknown type: {vehicle_type}")
+
+class FlexibleFactory:
+    def create_vehicle(self, vehicle_type, *args):
+        if vehicle_type == "car":
+            return Car(args[0])
+        elif vehicle_type == "truck":
+            return Truck(args[0], args[1])
+        else:
+            raise ValueError(f"Unknown type: {vehicle_type}")
