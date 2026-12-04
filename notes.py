@@ -2534,3 +2534,106 @@ class FlexibleFactory:
             return Truck(args[0], args[1])
         else:
             raise ValueError(f"Unknown type: {vehicle_type}")
+
+# ====================================
+# 📅 DAY 56 - 04 December 2026
+# ====================================
+
+# --- 110. OBSERVER PATTERN ---
+# Defines a one-to-many relationship where one object (subject) notifies multiple
+# dependent objects (observers) automatically when its state changes.
+# Subject manages observers (add_observer, notify -> calls observer.update(...)).
+
+class Subject:
+    def __init__(self):
+        self._observers = []
+
+    def add_observer(self, observer):
+        self._observers.append(observer)
+
+    def notify(self, message):
+        for observer in self._observers:
+            observer.update(message)
+
+class EmailNotifier:
+    def update(self, message):
+        print(f"Email sent: {message}")
+
+class SMSNotifier:
+    def update(self, message):
+        print(f"SMS sent: {message}")
+
+# Stock price tracker example:
+class Stock:
+    def __init__(self, symbol, price):
+        self.symbol = symbol
+        self._price = price
+        self._observers = []
+
+    def add_observer(self, observer):
+        self._observers.append(observer)
+
+    def set_price(self, price):
+        self._price = price
+        self.notify()
+
+    def notify(self):
+        for observer in self._observers:
+            observer.update(self.symbol, self._price)
+
+class Investor:
+    def __init__(self, name):
+        self.name = name
+
+    def update(self, symbol, price):
+        print(f"{self.name} notified: {symbol} is now ${price}")
+
+# --- 111. STRATEGY PATTERN ---
+# Defines a family of algorithms, encapsulates each one, and makes them interchangeable
+# so you can switch behavior at runtime without changing client code.
+# A context class holds a strategy and delegates work through a common method (e.g., pay or sort).
+
+class CreditCard:
+    def pay(self, amount):
+        return f"Paid ${amount} with Credit Card"
+
+class PayPal:
+    def pay(self, amount):
+        return f"Paid ${amount} with PayPal"
+
+class Bitcoin:
+    def pay(self, amount):
+        return f"Paid ${amount} with Bitcoin"
+
+class ShoppingCart:
+    def __init__(self):
+        self.total = 0
+        self.payment_strategy = None
+
+    def add_item(self, price):
+        self.total += price
+
+    def set_payment_strategy(self, strategy):
+        self.payment_strategy = strategy
+
+    def checkout(self):
+        return self.payment_strategy.pay(self.total)
+
+# Sorting strategy example:
+class BubbleSort:
+    def sort(self, data):
+        return f"Bubble sorted: {sorted(data)}"
+
+class QuickSort:
+    def sort(self, data):
+        return f"Quick sorted: {sorted(data)}"
+
+class Sorter:
+    def __init__(self, strategy):
+        self.strategy = strategy
+
+    def set_strategy(self, strategy):
+        self.strategy = strategy
+
+    def sort_data(self, data):
+        return self.strategy.sort(data)
