@@ -2638,3 +2638,186 @@ class Sorter:
 
     def sort_data(self, data):
         return self.strategy.sort(data)
+
+# ====================================
+# 📅 DAY 57 - 05 December 2026
+# ====================================
+
+# --- 112. COMMAND PATTERN ---
+# Encapsulates a request/action as an object so you can parameterize, queue,
+# log operations, or support undo functionality.
+# Key roles:
+#   - Command (e.g., Command / UndoableCommand): defines `execute()` (and `undo()`)
+#   - Concrete Command (e.g., LightOnCommand, LightOffCommand): wraps a receiver and calls its method
+#   - Receiver (e.g., Light): performs the actual work (`turn_on()`, `turn_off()`)
+#   - Invoker (e.g., RemoteControl / SmartRemote): triggers commands (and tracks `last_command` for undo)
+
+class Command:
+    def execute(self):
+        pass
+
+class UndoableCommand(Command):
+    def undo(self):
+        pass
+
+class Light:
+    def turn_on(self):
+        print("Light is on")
+
+    def turn_off(self):
+        print("Light is off")
+
+class LightOnCommand(UndoableCommand):
+    def __init__(self, light):
+        self.light = light
+
+    def execute(self):
+        self.light.turn_on()
+
+    def undo(self):
+        self.light.turn_off()
+
+class LightOffCommand(UndoableCommand):
+    def __init__(self, light):
+        self.light = light
+
+    def execute(self):
+        self.light.turn_off()
+
+    def undo(self):
+        self.light.turn_on()
+
+class RemoteControl:
+    def __init__(self):
+        self.command = None
+
+    def set_command(self, command):
+        self.command = command
+
+    def press_button(self):
+        self.command.execute()
+
+class SmartRemote:
+    def __init__(self):
+        self.last_command = None
+
+    def execute_command(self, command):
+        command.execute()
+        self.last_command = command
+
+    def undo(self):
+        if self.last_command:
+            self.last_command.undo()
+
+# --- 113. ADAPTER PATTERN ---
+# Allows objects with incompatible interfaces to work together by wrapping an
+# existing class with a new interface that client code expects, without modifying
+# the original class.
+
+class OldPrinter:
+    def old_print(self, text):
+        return f"OLD: {text}"
+
+class NewPrinter:
+    def print(self, text):
+        return f"NEW: {text}"
+
+class PrinterAdapter:
+    def __init__(self, old_printer):
+        self.old_printer = old_printer
+
+    def print(self, text):
+        return self.old_printer.old_print(text)
+
+def print_document(printer, text):
+    return printer.print(text)
+
+class MediaAdapter:
+    def __init__(self, player, audio_type):
+        self.player = player
+        self.audio_type = audio_type
+
+    def play(self, filename):
+        if self.audio_type == "mp3":
+            return self.player.play_mp3(filename)
+        elif self.audio_type == "mp4":
+            return self.player.play_mp4(filename)
+
+# --- 114. DECORATOR PATTERN (STRUCTURAL) ---
+# Adds new functionality to an object dynamically by wrapping it in decorator
+# objects that share the same interface, avoiding subclass explosion.
+
+class Text:
+    def __init__(self, content):
+        self.content = content
+
+    def render(self):
+        return self.content
+
+class BoldDecorator:
+    def __init__(self, text):
+        self.text = text
+
+    def render(self):
+        return f"<b>{self.text.render()}</b>"
+
+class ItalicDecorator:
+    def __init__(self, text):
+        self.text = text
+
+    def render(self):
+        return f"<i>{self.text.render()}</i>"
+
+class Coffee:
+    def cost(self):
+        return 5
+
+    def description(self):
+        return "Simple coffee"
+
+class MilkDecorator:
+    def __init__(self, coffee):
+        self.coffee = coffee
+
+    def cost(self):
+        return self.coffee.cost() + 2
+
+    def description(self):
+        return self.coffee.description() + " + Milk"
+
+class SugarDecorator:
+    def __init__(self, coffee):
+        self.coffee = coffee
+
+    def cost(self):
+        return self.coffee.cost() + 1
+
+    def description(self):
+        return self.coffee.description() + " + Sugar"
+
+# --- 115. TEMPLATE METHOD PATTERN ---
+# Defines the skeleton/steps of an algorithm in a base class method (`process()`),
+# letting subclasses override specific steps without changing the overall flow.
+
+class DataProcessor:
+    def process(self):
+        self.read_data()
+        self.process_data()
+        self.save_data()
+
+    def read_data(self):
+        print("Reading data...")
+
+    def process_data(self):
+        raise NotImplementedError("Subclasses must implement process_data")
+
+    def save_data(self):
+        print("Saving data...")
+
+class CSVProcessor(DataProcessor):
+    def process_data(self):
+        print("Processing CSV data")
+
+class JSONProcessor(DataProcessor):
+    def process_data(self):
+        print("Processing JSON data")
