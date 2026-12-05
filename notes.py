@@ -56,6 +56,7 @@
 # DAY 54 - `*args`, `**kwargs` & Unpacking
 # DAY 55 - Design Patterns, Singleton (`__new__`) & Factory Pattern
 # DAY 56 - Behavioral Patterns: Observer & Strategy
+# DAY 57 - Design Patterns: Command, Adapter, Decorator & Template Method
 
 # ====================================
 # 📅 DAY 1 - 08 September 2026
