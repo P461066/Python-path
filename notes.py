@@ -2822,3 +2822,169 @@ class CSVProcessor(DataProcessor):
 class JSONProcessor(DataProcessor):
     def process_data(self):
         print("Processing JSON data")
+
+# ====================================
+# 📅 DAY 58 - 06 December 2026
+# ====================================
+
+# --- 116. DECORATOR PATTERN (WRAPPING OBJECTS) ---
+# Adds functionality to an object dynamically without changing its class structure
+# by wrapping it inside decorator objects that share the same interface.
+
+class Coffee:
+    def cost(self):
+        return 5
+
+    def description(self):
+        return "Simple coffee"
+
+class MilkDecorator:
+    def __init__(self, coffee):
+        self.coffee = coffee
+
+    def cost(self):
+        return self.coffee.cost() + 2
+
+    def description(self):
+        return self.coffee.description() + " + Milk"
+
+class SugarDecorator:
+    def __init__(self, coffee):
+        self.coffee = coffee
+
+    def cost(self):
+        return self.coffee.cost() + 1
+
+    def description(self):
+        return self.coffee.description() + " + Sugar"
+
+my_coffee = Coffee()
+my_coffee = MilkDecorator(my_coffee)
+my_coffee = SugarDecorator(my_coffee)
+# my_coffee.cost() -> 8, my_coffee.description() -> "Simple coffee + Milk + Sugar"
+
+class Text:
+    def __init__(self, content):
+        self.content = content
+
+    def render(self):
+        return self.content
+
+class BoldDecorator:
+    def __init__(self, text):
+        self.text = text
+
+    def render(self):
+        return f"<b>{self.text.render()}</b>"
+
+class ItalicDecorator:
+    def __init__(self, text):
+        self.text = text
+
+    def render(self):
+        return f"<i>{self.text.render()}</i>"
+
+message = Text("Hello World")
+message = BoldDecorator(message)
+message = ItalicDecorator(message)
+# message.render() -> "<i><b>Hello World</b></i>"
+
+# --- 117. TEMPLATE METHOD PATTERN ---
+# Defines the skeleton/steps of an algorithm in a parent class method (`process()`),
+# letting subclasses override specific steps without altering the overall flow.
+
+class DataProcessor:
+    def process(self):
+        self.read_data()
+        self.process_data()
+        self.save_data()
+
+    def read_data(self):
+        print("Reading data...")
+
+    def process_data(self):
+        raise NotImplementedError("Subclasses must implement this")
+
+    def save_data(self):
+        print("Saving data...")
+
+class CSVProcessor(DataProcessor):
+    def process_data(self):
+        print("Processing CSV data")
+
+class JSONProcessor(DataProcessor):
+    def process_data(self):
+        print("Processing JSON data")
+
+# --- 118. STATE PATTERN ---
+# Encapsulates state-specific behavior in separate state classes and lets a
+# context object delegate work to its current state, avoiding big if/else chains.
+
+class RedState:
+    def next_state(self, light):
+        print("Red -> Green")
+        light.state = GreenState()
+
+    def current_color(self):
+        return "Red"
+
+class GreenState:
+    def next_state(self, light):
+        print("Green -> Yellow")
+        light.state = YellowState()
+
+    def current_color(self):
+        return "Green"
+
+class TrafficLight:
+    def __init__(self):
+        self.state = RedState()
+
+    def change(self):
+        self.state.next_state(self)
+
+    def get_color(self):
+        return self.state.current_color()
+
+# --- 119. COMPOSITE PATTERN ---
+# Treats individual objects (leaf) and collections of objects (composite)
+# uniformly through a shared interface, ideal for tree structures like menus or folders.
+
+class MenuItem:
+    def __init__(self, name, price):
+        self.name = name
+        self.price = price
+
+    def get_price(self):
+        return self.price
+
+    def show(self):
+        return f"{self.name}: ${self.price}"
+
+class Menu:
+    def __init__(self, name):
+        self.name = name
+        self.items = []
+
+    def add(self, item):
+        self.items.append(item)
+
+    def get_price(self):
+        total = 0
+        for item in self.items:
+            total += item.get_price()
+        return total
+
+    def show(self):
+        result = f"{self.name} Menu:"
+        for item in self.items:
+            result += f"\n  {item.show()}"
+        return result
+
+# --- 120. OOP PRACTICE: `next()` & GUARD ORDERING ---
+# Use `next((generator...), default)` to find the first matching object in a list
+# or return `None` when nothing matches. In multi-step operations (like borrowing
+# a book), check validation conditions in a clear, intentional order.
+
+# Example lookup pattern:
+# found = next((b for b in self.books if b.isbn == book_isbn), None)
