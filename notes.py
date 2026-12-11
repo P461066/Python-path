@@ -1,7 +1,6 @@
 # Python Notes - My Learning Journey
 # Started: 08 September 2026
 
-
 # ====================================
 # TABLE OF CONTENTS
 # ====================================
