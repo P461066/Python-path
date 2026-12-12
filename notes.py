@@ -850,6 +850,12 @@ student["city"] = "Lagos"
 # Update an existing value:
 student["age"] = 21
 
+# Another way to update a value is by using update()
+my_dict = {"name": "Alice", "age": 30, "city": "New York"}
+my_dict.update({"age": 31})
+# Output
+my_dict = {"name": "Alice", "age": 31, "city": "New York"}
+
 # Delete a key:
 student.pop("course")
 
