@@ -852,6 +852,10 @@ my_dict.update({"country": "USA"})
 # Output
 my_dict = {"name": "Alice", "age": 30, "city": "New York" , "country" : "USA"}
 
+# Checking if a key exists in a dictionary 
+my_dict = {"name": "Alice", "age": 30, "city": "New York"}
+print("name" in my_dict)  # Check if a key exists, outputs True
+
 
 # Update an existing value:
 student["age"] = 21
