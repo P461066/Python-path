@@ -846,6 +846,12 @@ print(student["age"])
 
 # Add a new key-value pair:
 student["city"] = "Lagos"
+# Another way to add a new value is by using update()
+my_dict = {"name": "Alice", "age": 30, "city": "New York"}
+my_dict.update({"country": "USA"})
+# Output
+my_dict = {"name": "Alice", "age": 30, "city": "New York" , "country" : "USA"}
+
 
 # Update an existing value:
 student["age"] = 21
