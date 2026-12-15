@@ -1,7 +1,6 @@
 # Python Notes - My Learning Journey
 # Started: 08 September 2026
 
-
 # ====================================
 # TABLE OF CONTENTS
 # ====================================
@@ -847,9 +846,25 @@ print(student["age"])
 
 # Add a new key-value pair:
 student["city"] = "Lagos"
+# Another way to add a new value is by using update()
+my_dict = {"name": "Alice", "age": 30, "city": "New York"}
+my_dict.update({"country": "USA"})
+# Output
+my_dict = {"name": "Alice", "age": 30, "city": "New York" , "country" : "USA"}
+
+# Checking if a key exists in a dictionary 
+my_dict = {"name": "Alice", "age": 30, "city": "New York"}
+print("name" in my_dict)  # Check if a key exists, outputs True
+
 
 # Update an existing value:
 student["age"] = 21
+
+# Another way to update a value is by using update()
+my_dict = {"name": "Alice", "age": 30, "city": "New York"}
+my_dict.update({"age": 31})
+# Output
+my_dict = {"name": "Alice", "age": 31, "city": "New York"}
 
 # Delete a key:
 student.pop("course")
