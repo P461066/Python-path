@@ -1,88 +1,95 @@
 def welcome_menu():
-	print("n\==============================")
-	print("CONTACT BOOK")
-	print("n\==============================")
-	print("1.View Contacts")
-	print("2.Add new contact")
-	print("3.Search contact")
-	print("4.Remove contact")
-	print("5.Exit")
-	
-	choice = int(input("Select option between (1-5):"))
-	return choice.strip()
-	if choice == 1:
-		view_contact(contact_book)
-	elif choice == 2:
-		search(contact_book)
-	elif choice == 3:
-		add(contact_book)
-	else:
-		choice == 4
-		remove(contact_book)
-	
-	
+    while True:
+        print("\n" + "=" * 30)
+        print("CONTACT BOOK".center(30))
+        print("=" * 30)
+        print("1. View Contacts")
+        print("2. Add New Contact")
+        print("3. Search Contact")
+        print("4. Remove Contact")
+        print("5. Exit")
+
+        choice = input("Select an option (1-5): ").strip()
+        if choice in {"1", "2", "3", "4", "5"}:
+            return choice
+        print("Invalid option. Please select a number from 1 to 5.")
+
+
+def exit_program():
+    print("Goodbye!")
+    raise SystemExit
+
+
 def view_contact(contact_book):
-	if len(contact_book) == 0 :
-		return "Contact Book empty add new contact!"
-		
-	else:
-		for name, info in contact_book.items():
-			print('====================')
-			email = info.get("email")
-			print(f"Contact Name: {name}")
-			phone_number = info.get("phone_number")
-			print(f"Contact Number: {phone_number}")
-			print('====================')
-			if email:
-				print(f"Email: {email}")
-		
-			else:
-					print("No Email")
-			
-			
+    if len(contact_book) == 0:
+        return "Contact Book is empty. Add a new contact!"
+
+    for name, info in contact_book.items():
+        print("=" * 20)
+        print(f"Contact Name: {name}")
+        print(f"Contact Number: {info.get('phone_number')}")
+        print("=" * 20)
+        email = info.get("email")
+        if email:
+            print(f"Email: {email}")
+        else:
+            print("No Email")
+
+
 def search(contact_book):
-	name = input("Enter contact name: ").capitalize()
-	if name in contact_book:
-		info = contact_book[name]
-		email = contact_book['email'].get("email")
-		print(f"Contact name: {name}")
-		print(f"Contact Number: {phone_number}")
-		print(f"Email: {email}")
-		
-	else:
-		print(f"Contact Name: '{name}' does not exist")
-		
-		
+    name = input("Enter contact name: ").strip().capitalize()
+    if name in contact_book:
+        info = contact_book[name]
+        print(f"Contact Name: {name}")
+        print(f"Contact Number: {info.get('phone_number')}")
+        print(f"Email: {info.get('email') or 'No Email'}")
+    else:
+        print(f"Contact Name: '{name}' does not exist")
+
+
 def add(contact_book):
-	name = input('Enter new contact name: ').strip().capitalize()
-	new_number = str(input('Enter Contact number: ')).strip
-	new_email = input('Enter contact email: ')
-	contact_book[name] = {'phone_number' : new_number , 'email' : new_email}
-	print(f'Added {name} - {new_number} - {new_email}')
-	print(f'Added {name}')
-	
-	
-	
+    name = input("Enter new contact name: ").strip().capitalize()
+    new_number = input("Enter contact number: ").strip()
+    new_email = input("Enter contact email: ").strip()
+    contact_book[name] = {"phone_number": new_number, "email": new_email}
+    print(f"Added {name} - {new_number} - {new_email}")
+
+
 def remove(contact_book):
-	name = input("Enter contact name: ").strip().lower()
-	if name in contact_book:
-		info = contact_book[name]
-		print(f"Contact name: {name}")
-		phone_number = info.get('phone_number')
-		print(f"Contact Number: {phone_number}")
-		email = info.get("email")
-		print(f'Email: {email}')
-		print("========================")
-		follow_up = input("Are you sure? Yes/NO").strip().lower()
-		if follow_up == Yes:
-			contacts.pop(name)
-			return f'Contact name {name} popped!'
-		
-		else:
-			return f'Contact name "{name}" not deleted!'
-		
-	else:
-		return "Contact name not found"
-		
-		
-	```
+    name = input("Enter contact name: ").strip().capitalize()
+    if name in contact_book:
+        info = contact_book[name]
+        print(f"Contact Name: {name}")
+        print(f"Contact Number: {info.get('phone_number')}")
+        print(f"Email: {info.get('email') or 'No Email'}")
+        print("=" * 24)
+        follow_up = input("Are you sure? Yes/No: ").strip().lower()
+        if follow_up == "yes":
+            contact_book.pop(name)
+            return f"Contact name {name} removed!"
+        return f'Contact name "{name}" not deleted!'
+
+    return "Contact name not found"
+
+
+def main():
+    contact_book = {}
+
+    while True:
+        choice = welcome_menu()
+        if choice == "1":
+            message = view_contact(contact_book)
+            if message:
+                print(message)
+        elif choice == "2":
+            add(contact_book)
+        elif choice == "3":
+            search(contact_book)
+        elif choice == "4":
+            print(remove(contact_book))
+        else:
+            exit_program()
+
+
+if __name__ == "__main__":
+    main()
