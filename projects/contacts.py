@@ -16,9 +16,13 @@ def welcome_menu():
 		search(contact_book)
 	elif choice == 3:
 		add(contact_book)
-	else:
-		choice == 4
+	elif choice == 4
 		remove(contact_book)
+    elif choice == 5:
+		print('Bye!')
+		break
+	else:
+		print('Option does not exist')
 	
 	
 def view_contact(contact_book):
@@ -63,6 +67,7 @@ def add(contact_book):
 	
 	
 	
+	
 def remove(contact_book):
 	name = input("Enter contact name: ").strip().lower()
 	if name in contact_book:
@@ -83,6 +88,9 @@ def remove(contact_book):
 		
 	else:
 		return "Contact name not found"
+
+
+	
 		
 		
-	```
+	
